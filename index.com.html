@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도야짬뽕 내곡점 - 불향 가득 인생 짬뽕</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Noto Sans KR & Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brandRed: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        brandGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        brandDark: '#121824',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fcfbf7;
+        }
+        /* 불향 연기 애니메이션 효과 */
+        @keyframes smoke {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.1; }
+            50% { transform: translateY(-10px) scale(1.1) rotate(5deg); opacity: 0.3; }
+            100% { transform: translateY(-20px) scale(1.2) rotate(-5deg); opacity: 0; }
+        }
+        .smoke-effect {
+            animation: smoke 4s infinite ease-in-out;
+        }
+        /* 스무스한 트랜지션 */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brandRed-600 selection:text-white">
+
+    <!-- 네비게이션 바 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm transition-all-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 로고 영역 -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <span class="bg-gradient-to-br from-brandRed-700 to-brandRed-900 text-white w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-2xl shadow-lg shadow-brandRed-700/30 transform group-hover:rotate-12 transition-all-300">도</span>
+                    <div>
+                        <span class="text-2xl font-black tracking-tight text-brandDark block group-hover:text-brandRed-700 transition-all-300">도야짬뽕 <span class="text-brandRed-600">내곡점</span></span>
+                        <span class="text-xs font-semibold text-brandGreen-700 tracking-widest block uppercase">Smoky Aroma Master</span>
+                    </div>
+                </a>
+
+                <!-- 데스크탑 메뉴 -->
+                <nav class="hidden md:flex space-x-8 text-[15px] font-bold text-slate-600">
+                    <a href="#about" class="hover:text-brandRed-600 transition-colors">브랜드스토리</a>
+                    <a href="#menu" class="hover:text-brandRed-600 transition-colors">인기메뉴</a>
+                    <a href="#calculator" class="hover:text-brandRed-600 transition-colors">가상주문기</a>
+                    <a href="#reviews" class="hover:text-brandRed-600 transition-colors">방문자리뷰</a>
+                    <a href="#info" class="hover:text-brandRed-600 transition-colors">찾아오시는 길</a>
+                </nav>
+
+                <!-- 우측 빠른 연동 단추 -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <a href="tel:0507-1400-3349" class="bg-brandGreen-50 hover:bg-brandGreen-100 text-brandGreen-900 px-4 py-2.5 rounded-full text-sm font-bold flex items-center space-x-2 transition-all-300">
+                        <i class="fa-solid fa-phone text-brandGreen-700"></i>
+                        <span>0507-1400-3349</span>
+                    </a>
+                    <a href="#calculator" class="bg-brandRed-700 hover:bg-brandRed-800 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-md shadow-brandRed-700/20 hover:shadow-lg transition-all-300">
+                        <i class="fa-solid fa-utensils mr-1.5"></i> 간편 예약/주문
+                    </a>
+                </div>
+
+                <!-- 모바일 햄버거 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-brandRed-700 focus:outline-none p-2" aria-label="메뉴 열기">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-orange-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#about" class="block py-2.5 px-4 rounded-xl hover:bg-orange-50 font-bold text-slate-700 hover:text-brandRed-700 transition-all-300">브랜드스토리</a>
+            <a href="#menu" class="block py-2.5 px-4 rounded-xl hover:bg-orange-50 font-bold text-slate-700 hover:text-brandRed-700 transition-all-300">인기메뉴</a>
+            <a href="#calculator" class="block py-2.5 px-4 rounded-xl hover:bg-orange-50 font-bold text-slate-700 hover:text-brandRed-700 transition-all-300">가상주문기</a>
+            <a href="#reviews" class="block py-2.5 px-4 rounded-xl hover:bg-orange-50 font-bold text-slate-700 hover:text-brandRed-700 transition-all-300">방문자리뷰</a>
+            <a href="#info" class="block py-2.5 px-4 rounded-xl hover:bg-orange-50 font-bold text-slate-700 hover:text-brandRed-700 transition-all-300">찾아오시는 길</a>
+            <div class="pt-4 flex flex-col space-y-2 px-4">
+                <a href="tel:0507-1400-3349" class="bg-brandGreen-50 text-brandGreen-950 py-3 rounded-xl text-center text-sm font-bold flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-phone text-brandGreen-700"></i>
+                    <span>전화 상담 바로가기</span>
+                </a>
+                <a href="https://m.place.naver.com/restaurant/1057396656/home" target="_blank" class="bg-brandRed-700 text-white py-3 rounded-xl text-center text-sm font-bold shadow-md">
+                    <i class="fa-solid fa-map-location-dot mr-1.5"></i> 네이버 플레이스 연동
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 영웅 영역 (Hero Section) -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brandDark via-[#1f1614] to-brandDark text-white py-20 lg:py-32">
+        <!-- 배경 연기 및 불꽃 무드 장식 -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brandRed-700 rounded-full filter blur-[120px] mix-blend-screen smoke-effect"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brandGreen-800 rounded-full filter blur-[120px] mix-blend-screen smoke-effect" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- 메인 카피 -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 text-brandRed-100 text-sm font-semibold tracking-wide">
+                        <span class="flex h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
+                        <span>강릉 내곡동 맛집 &bull; 2,568명의 리얼 찬사</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+                        인생의 가장 깊은 <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandRed-500 via-orange-400 to-yellow-400">인생 짬뽕, 진한 불향</span>을 <br class="hidden sm:inline">
+                        경험하다.
+                    </h1>
+                    
+                    <p class="text-slate-300 text-lg max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                        전국의 맛집을 누비며 무려 <strong class="text-white text-xl underline decoration-brandRed-500 decoration-4 underline-offset-4">1,460일간 연구</strong>한 끝에 탄생했습니다. 면발의 높은 국물 흡수성, 돼지고기·소고기·해물의 완벽 조화로 탄생한 육수를 만나보세요.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#menu" class="w-full sm:w-auto text-center bg-brandRed-600 hover:bg-brandRed-500 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-brandRed-700/30 transform hover:-translate-y-0.5 transition-all-300">
+                            대표 메뉴 확인하기 <i class="fa-solid fa-chevron-right ml-2 text-sm"></i>
+                        </a>
+                        <a href="#info" class="w-full sm:w-auto text-center bg-white/10 hover:bg-white/15 border border-white/20 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:border-white/40 transition-all-300">
+                            위치 & 주차안내 <i class="fa-solid fa-map-pin ml-2 text-sm text-brandRed-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- 핵심 가치 요약 -->
+                    <div class="grid grid-cols-3 gap-4 pt-10 border-t border-white/10 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <span class="block text-3xl font-black text-brandRed-500 font-montserrat">1,460일</span>
+                            <span class="text-xs text-slate-400 font-bold mt-1 block">국물 & 면 연구시간</span>
+                        </div>
+                        <div class="text-center lg:text-left border-x border-white/10 px-4">
+                            <span class="block text-3xl font-black text-brandRed-500 font-montserrat">FREE</span>
+                            <span class="text-xs text-slate-400 font-bold mt-1 block">고급 밥 무한리필</span>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <span class="block text-3xl font-black text-brandRed-500 font-montserrat">BEST</span>
+                            <span class="text-xs text-slate-400 font-bold mt-1 block">로봇 서빙 & 친절함</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 비주얼 데코레이션 (실제 짬뽕 음식 이미지 적용 카드 구성) -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-[400px]">
+                        <!-- 원형 오렌지 글로우 백그라운드 -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brandRed-700 to-orange-500 rounded-full filter blur-2xl opacity-40 transform scale-90"></div>
+                        
+                        <!-- 메인 이미지 블록 -->
+                        <div class="relative bg-gradient-to-b from-[#251b18] to-brandDark border border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden group">
+                            <div class="absolute top-3 right-3 bg-brandRed-700 text-white font-bold text-xs px-3 py-1.5 rounded-full z-20 animate-bounce">
+                                <i class="fa-solid fa-fire mr-1"></i> 추천 대표 메뉴
+                            </div>
+                            
+                            <!-- 실사 도야짬뽕 대표 이미지 -->
+                            <div class="w-full aspect-square bg-[#1b1210] rounded-2xl flex items-center justify-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500 shadow-inner">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30 z-10 opacity-70"></div>
+                                <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?q=80&w=800&auto=format&fit=crop" alt="도야짬뽕 시그니처" class="w-full h-full object-cover transform group-hover:rotate-2 transition-transform duration-700" onerror="this.onerror=null; this.src='https://placehold.co/600x600/b91c1c/ffffff?text=도야짬뽕';">
+                                <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md rounded-xl p-3 border border-white/10 text-center z-20">
+                                    <h3 class="text-sm font-bold text-white">불향 가득 도야짬뽕</h3>
+                                    <p class="text-[11px] text-slate-300">정통 웍에서 피어나는 진짜 불맛</p>
+                                </div>
+                            </div>
+                            
+                            <!-- 시식 키워드 태그 -->
+                            <div class="mt-6 space-y-3">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>진짜 깊고 녹진한 국물</span>
+                                    <span>10,500원 부터</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="bg-brandRed-900/40 text-brandRed-400 border border-brandRed-800/60 px-2.5 py-1 rounded-md text-xs font-bold">#진짜불맛</span>
+                                    <span class="bg-brandGreen-900/40 text-brandGreen-400 border border-brandGreen-800/60 px-2.5 py-1 rounded-md text-xs font-bold">#무한리필밥</span>
+                                    <span class="bg-yellow-900/40 text-yellow-400 border border-yellow-800/60 px-2.5 py-1 rounded-md text-xs font-bold">#로봇서빙</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 플로팅 카드 1: 서비스 -->
+                        <div class="absolute -left-10 bottom-10 bg-white/95 text-slate-900 p-3.5 rounded-2xl shadow-2xl border border-orange-100 flex items-center space-x-3 max-w-[180px] transform hover:scale-105 transition-transform z-20">
+                            <div class="bg-brandGreen-100 text-brandGreen-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-500">식후 후식 코너</span>
+                                <span class="block text-xs text-brandDark font-black">음료&커피 공짜</span>
+                            </div>
+                        </div>
+
+                        <!-- 플로팅 카드 2: 짬뽕면의 기술 -->
+                        <div class="absolute -right-12 top-10 bg-white/95 text-slate-900 p-3.5 rounded-2xl shadow-2xl border border-orange-100 flex items-center space-x-3 max-w-[200px] transform hover:scale-105 transition-transform z-20">
+                            <div class="bg-brandRed-50 text-brandRed-600 w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-500">특수 배합 공정</span>
+                                <span class="block text-xs text-brandDark font-black">쫄깃탱글 흡수율 최고</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 브랜드 핵심 차별화 요소 (USP) -->
+    <section id="about" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brandGreen-700 font-extrabold text-sm tracking-wider uppercase block bg-brandGreen-50 inline-block px-4 py-1.5 rounded-full">Doya Naegok Point</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brandDark tracking-tight">
+                    강릉 시민들이 <span class="text-brandRed-600">도야짬뽕 내곡점</span>을 <br class="sm:hidden"> 애정하는 5가지 이유
+                </h2>
+                <p class="text-slate-500 text-base">
+                    단 한 그릇의 짬뽕에도 정직한 재료와 고객 만족을 최우선으로 담았습니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- 카드 1 -->
+                <div class="bg-stone-50 hover:bg-white hover:shadow-xl hover:shadow-orange-100 border border-stone-200/60 rounded-3xl p-6 transition-all-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-brandRed-50 text-brandRed-600 flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-brandDark mb-2">중독성 강한 불향</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        화력 높은 웍에서 빠르게 볶아내어 재료의 식감은 살리고, 그윽하고 깊은 불맛을 한 가득 입혔습니다.
+                    </p>
+                </div>
+
+                <!-- 카드 2 -->
+                <div class="bg-stone-50 hover:bg-white hover:shadow-xl hover:shadow-orange-100 border border-stone-200/60 rounded-3xl p-6 transition-all-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-brandGreen-50 text-brandGreen-700 flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-brandDark mb-2">공기밥 무한 리필</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        맛있는 짬뽕국물을 남기기 아쉬울 때, 셀프바에서 갓 지은 밥을 드시고 싶은 만큼 무상으로 즐기실 수 있습니다.
+                    </p>
+                </div>
+
+                <!-- 카드 3 -->
+                <div class="bg-stone-50 hover:bg-white hover:shadow-xl hover:shadow-orange-100 border border-stone-200/60 rounded-3xl p-6 transition-all-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-brandDark mb-2">편리한 알맹이 홍합</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        손 가득 껍데기를 골라낼 수고를 덜어드렸습니다! 순살 조개알만 가득 담아 식사 흐름이 끊기지 않고 쾌적합니다.
+                    </p>
+                </div>
+
+                <!-- 카드 4 -->
+                <div class="bg-stone-50 hover:bg-white hover:shadow-xl hover:shadow-orange-100 border border-stone-200/60 rounded-3xl p-6 transition-all-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-brandDark mb-2">귀여운 로봇 서빙</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        최신식 똑똑한 서빙 로봇이 빠르고 신속하게 음식을 나릅니다. 특히 동반한 아이들이 무척 흥미로워합니다.
+                    </p>
+                </div>
+
+                <!-- 카드 5 -->
+                <div class="bg-stone-50 hover:bg-white hover:shadow-xl hover:shadow-orange-100 border border-stone-200/60 rounded-3xl p-6 transition-all-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-glass-water"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-brandDark mb-2">고품격 무료 후식존</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        매장 출구 쪽에 매실차, 아이스티, 믹스&원두 커피 등 얼음컵과 함께 준비된 고품격 미니 카페가 완전히 공짜입니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 대표 메뉴 섹션 -->
+    <section id="menu" class="py-20 bg-stone-50 border-y border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div class="space-y-3">
+                    <span class="text-brandRed-600 font-extrabold text-sm tracking-wider uppercase block">Premium Signature Menu</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-brandDark tracking-tight">
+                        도야의 대표 시그니처 메뉴
+                    </h2>
+                    <p class="text-slate-500 text-sm">
+                        정성을 다해 우려낸 육수와 도야 특제 비법 소스로 완성했습니다.
+                    </p>
+                </div>
+
+                <!-- 카테고리 필터 버튼 탭 -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterMenu('all')" class="menu-tab-btn active bg-brandRed-700 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-md transition-all-300">전체보기</button>
+                    <button onclick="filterMenu('jjam')" class="menu-tab-btn bg-white hover:bg-stone-100 text-slate-700 px-5 py-2.5 rounded-full text-sm font-bold border border-slate-200 transition-all-300">짬뽕류</button>
+                    <button onclick="filterMenu('jjajang')" class="menu-tab-btn bg-white hover:bg-stone-100 text-slate-700 px-5 py-2.5 rounded-full text-sm font-bold border border-slate-200 transition-all-300">짜장류</button>
+                    <button onclick="filterMenu('dish')" class="menu-tab-btn bg-white hover:bg-stone-100 text-slate-700 px-5 py-2.5 rounded-full text-sm font-bold border border-slate-200 transition-all-300">요리류</button>
+                </div>
+            </div>
+
+            <!-- 메뉴 그리드 영역 -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- 짬뽕 1: 도야짬뽕 -->
+                <div class="menu-item jjam bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-brandRed-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">대표 시그니처</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=600&auto=format&fit=crop" alt="도야짬뽕" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/dc2626/ffffff?text=도야짬뽕';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-lg font-black text-white drop-shadow-md">도야짬뽕 (보통)</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">도야짬뽕 <span class="text-xs text-brandGreen-700 ml-1.5 font-bold">인기최고</span></h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                전국의 맛집을 누비며 알아낸 도야 비법 면발과 불향 가득 국물의 화려한 만남!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">10,500원</span>
+                        <button onclick="addToOrder('도야짬뽕', 10500)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 짬뽕 2: 소고기짬뽕 -->
+                <div class="menu-item jjam bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-amber-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">고기 마니아 강력 추천</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=600&auto=format&fit=crop" alt="소고기짬뽕" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/9a3412/ffffff?text=소고기짬뽕';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">소고기짬뽕 (보통)</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">소고기짬뽕 <span class="text-xs text-amber-600 ml-1.5 font-bold">인기폭발</span></h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                소고기 고명을 아주 푸짐하게 듬뿍 얹어 육수가 한층 더 녹진하고 깊은 최고급 짬뽕.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">13,000원</span>
+                        <button onclick="addToOrder('소고기짬뽕', 13000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 짬뽕 3: 해물짬뽕 -->
+                <div class="menu-item jjam bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">시원칼칼 해장 1순위</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=600&auto=format&fit=crop" alt="해물짬뽕" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0891b2/ffffff?text=해물짬뽕';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">해물짬뽕</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">해물짬뽕</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                신선한 해물이 가득 들어가 속을 시원하게 확 풀어주는 칼칼하고 개운한 극강의 맛.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">12,000원</span>
+                        <button onclick="addToOrder('해물짬뽕', 12000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 짜장 1: 해물쟁반짜장 -->
+                <div class="menu-item jjajang bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-stone-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">2인 추천 & 매콤</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600&auto=format&fit=crop" alt="해물쟁반짜장" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/292524/ffffff?text=해물쟁반짜장';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">해물쟁반짜장 (2인)</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">해물쟁반짜장 <span class="text-xs text-brandGreen-700 ml-1.5 font-bold">살짝 매콤</span></h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                질기지 않고 야들야들한 오징어와 각종 해산물이 듬뿍! 살짝 매콤함이 가미되어 질리지 않는 쟁반짜장.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">23,000원</span>
+                        <button onclick="addToOrder('해물쟁반짜장', 23000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 짜장 2: 도야짜장면 -->
+                <div class="menu-item jjajang bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-brandGreen-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">아이들 선호도 1위</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1623595110708-76b2512a2c11?q=80&w=600&auto=format&fit=crop" alt="도야짜장면" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1c1917/ffffff?text=도야짜장면';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">도야짜장면</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">도야짜장면 <span class="text-xs text-stone-500 ml-1.5 font-bold">미니만두 고명</span></h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                달콤 고소하고 진한 춘장 소스와 부드러운 면발, 귀여운 초미니 군만두 토핑이 돋보이는 대표 짜장면.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">7,000원</span>
+                        <button onclick="addToOrder('도야짜장면', 7000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 요리 1: 찹쌀탕수육 (중) -->
+                <div class="menu-item dish bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-brandRed-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">쫀득함 종결자</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=600&auto=format&fit=crop" alt="찹쌀탕수육" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/92400e/ffffff?text=찹쌀탕수육';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">찹쌀탕수육</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">찹쌀탕수육 (중) <span class="text-xs text-amber-600 ml-1.5 font-bold">필수주문</span></h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                소스를 따로 혹은 부어먹을지 완벽하게 맞춤 주문 가능! 고기가 두껍고 튀김옷은 아주 얇고 쫀득합니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">27,000원</span>
+                        <button onclick="addToOrder('찹쌀탕수육(중)', 27000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 요리 2: 깐풍새우 -->
+                <div class="menu-item dish bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-brandGreen-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">새콤달콤 매콤</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=600&auto=format&fit=crop" alt="깐풍새우" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/9a3412/ffffff?text=깐풍새우';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">깐풍새우</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">깐풍새우</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                바삭하게 튀긴 큼직한 통통 새우에 특제 깐풍 소스를 버무려 마성의 조화를 맛볼 수 있는 일품요리.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">24,000원</span>
+                        <button onclick="addToOrder('깐풍새우', 24000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 요리 3: 고추잡채 -->
+                <div class="menu-item dish bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-all-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- 메뉴 실사 이미지 배치 -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900 flex items-center justify-center text-white">
+                            <span class="absolute top-3 left-3 bg-brandGreen-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">꽃빵과 함께</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-80"></div>
+                            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=600&auto=format&fit=crop" alt="고추잡채" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://placehold.co/600x400/166534/ffffff?text=고추잡채';">
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <span class="text-xl font-black text-white drop-shadow-md">고추잡채</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-slate-900">고추잡채</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                피망, 양파, 고기 등의 아삭한 식감과 깊은 웍향의 앙상블. 촉촉하고 따끈한 꽃빵과 곁들여 먹는 진미.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-brandRed-700 font-black text-lg">25,000원</span>
+                        <button onclick="addToOrder('고추잡채', 25000)" class="bg-brandDark hover:bg-brandRed-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all-300">
+                            담기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 인터랙티브 가상 주문기 (Virtual Calculator) -->
+    <section id="calculator" class="py-20 bg-brandDark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-10 right-20 w-80 h-80 bg-brandGreen-600 rounded-full filter blur-[100px]"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+                <span class="text-brandRed-400 font-extrabold text-sm tracking-widest uppercase block">My Virtual Table</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    미리 계산하는 <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandRed-400 to-amber-400">내 손안의 도야 식단</span>
+                </h2>
+                <p class="text-slate-400 text-sm">
+                    매장 방문이나 배달 전에 원하시는 조합의 정확한 가격을 시뮬레이션해 보세요!
+                </p>
+            </div>
+
+            <!-- 주문 계산기 레이아웃 -->
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 왼쪽: 담긴 항목 목록 -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                            <h3 class="text-lg font-black text-slate-200">선택된 메뉴 목록</h3>
+                            <button onclick="clearOrder()" class="text-xs text-brandRed-400 hover:text-brandRed-300 font-bold transition-colors">
+                                <i class="fa-solid fa-trash-can mr-1"></i> 전체 비우기
+                            </button>
+                        </div>
+
+                        <!-- 동적으로 아이템 추가되는 컨테이너 -->
+                        <div id="order-items-list" class="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+                            <div class="text-center text-slate-400 py-10" id="empty-state-text">
+                                <i class="fa-solid fa-burger text-3xl mb-3 block opacity-30 text-white"></i>
+                                위의 대표메뉴판에서 <strong class="text-brandRed-400">담기</strong> 버튼을 누르거나 아래 빠른 추가 버튼을 눌러보세요!
+                            </div>
+                        </div>
+
+                        <!-- 원클릭 간편세트 추천 버튼 -->
+                        <div class="pt-4 border-t border-white/10">
+                            <span class="block text-xs font-bold text-slate-400 mb-2">원클릭 추천 가성비 세트 조합</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="loadPreset('jjamTangsuyuk')" class="bg-brandRed-900/40 text-brandRed-200 border border-brandRed-800 hover:bg-brandRed-800/50 px-3 py-1.5 rounded-xl text-xs font-bold transition-all-300">
+                                    도야짬뽕 2개 + 미니탕수육 세트
+                                </button>
+                                <button onclick="loadPreset('familySet')" class="bg-brandGreen-900/40 text-brandGreen-200 border border-brandGreen-800 hover:bg-brandGreen-800/50 px-3 py-1.5 rounded-xl text-xs font-bold transition-all-300">
+                                    해물쟁반짜장 + 찹쌀탕수육(중)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 오른쪽: 옵션 및 금액 정산 -->
+                    <div class="bg-white/5 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div class="space-y-5">
+                            <h3 class="text-lg font-black text-slate-200">옵션 및 특별 서비스</h3>
+                            
+                            <!-- 짬뽕 면 옵션 (곱빼기 일괄 추가 시 편리하도록 구성) -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-400 block">면류 곱빼기 여부</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="setExtra('none')" id="extra-btn-none" class="extra-opt-btn active bg-brandRed-700 text-white border border-transparent text-xs py-2.5 rounded-xl font-bold transition-all-300">
+                                        일반 보통
+                                    </button>
+                                    <button onclick="setExtra('double')" id="extra-btn-double" class="extra-opt-btn bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs py-2.5 rounded-xl font-bold transition-all-300">
+                                        전체 곱빼기 (+2,000원)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 탕수육 부먹 찍먹 취향 선택 -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-400 block">탕수육 소스 공급 방식 (선택)</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setSauce('none')" id="sauce-btn-none" class="sauce-opt-btn active bg-brandGreen-800 text-white border border-transparent text-xs py-2.5 rounded-xl font-bold transition-all-300">
+                                        선택 안함
+                                    </button>
+                                    <button onclick="setSauce('bumuck')" id="sauce-btn-bumuck" class="sauce-opt-btn bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs py-2.5 rounded-xl font-bold transition-all-300">
+                                        소스를 부어서
+                                    </button>
+                                    <button onclick="setSauce('찍먹')" id="sauce-btn-찍먹" class="sauce-opt-btn bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs py-2.5 rounded-xl font-bold transition-all-300">
+                                        소스를 따로
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 부가 서비스 안내 -->
+                            <div class="bg-brandGreen-950/40 border border-brandGreen-800/30 rounded-xl p-3.5 flex items-start space-x-2.5 text-xs text-brandGreen-300">
+                                <i class="fa-solid fa-circle-info mt-0.5 text-brandGreen-400"></i>
+                                <p class="leading-relaxed">
+                                    도야짬뽕 내곡점은 매장 식사 시 <strong class="text-white">공기밥 무료 무한리필</strong>과 <strong class="text-white">무료 디저트 음료 서비스</strong>가 완벽 제공됩니다!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 최종 정산 출력 영역 -->
+                        <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+                            <div class="flex items-center justify-between text-slate-400 text-sm font-semibold">
+                                <span>기본 메뉴 총액</span>
+                                <span id="base-price-display">0원</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-400 text-sm font-semibold">
+                                <span>옵션 추가금</span>
+                                <span id="option-price-display">0원</span>
+                            </div>
+                            <div class="flex items-center justify-between text-white font-black text-xl pt-2">
+                                <span class="text-brandRed-400">총 예상 주문액</span>
+                                <span class="text-2xl font-montserrat tracking-tight text-white" id="total-price-display">0원</span>
+                            </div>
+                            <a href="tel:0507-1400-3349" class="w-full mt-4 text-center bg-brandRed-600 hover:bg-brandRed-500 text-white py-3 rounded-xl font-bold text-sm block shadow-lg shadow-brandRed-700/20 transition-all-300">
+                                <i class="fa-solid fa-phone mr-1.5"></i> 이 구성으로 매장에 즉시 전화 주문하기
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 리얼 후기 & 키워드 분석 시각화 -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-brandRed-600 font-extrabold text-sm tracking-wider uppercase block">Real Visitor Reviews</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brandDark tracking-tight">
+                    네이버 영수증 방문자가 보증하는 맛
+                </h2>
+                <p class="text-slate-500 text-sm">
+                    네이버에 등록된 1,835개 이상의 실제 방문자 키워드 리뷰 데이터입니다.
+                </p>
+            </div>
+
+            <!-- 상단 키워드 통계 바형태로 시각화 -->
+            <div class="max-w-3xl mx-auto bg-stone-50 border border-stone-100 rounded-3xl p-6 sm:p-8 mb-12 shadow-sm">
+                <h3 class="text-base font-extrabold text-brandDark mb-6 flex items-center">
+                    <i class="fa-solid fa-square-poll-horizontal text-brandRed-600 mr-2 text-xl"></i> 영수증 방문자 만족 키워드 TOP 5
+                </h3>
+                <div class="space-y-4">
+                    <!-- 키워드 1 -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold">
+                            <span class="text-slate-700">"음식이 맛있어요"</span>
+                            <span class="text-brandRed-700 font-montserrat">1,675명 선택</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-brandRed-600 h-full rounded-full" style="width: 91%;"></div>
+                        </div>
+                    </div>
+                    <!-- 키워드 2 -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold">
+                            <span class="text-slate-700">"재료가 신선해요"</span>
+                            <span class="text-brandRed-700 font-montserrat">812명 선택</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-brandGreen-700 h-full rounded-full" style="width: 44%;"></div>
+                        </div>
+                    </div>
+                    <!-- 키워드 3 -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold">
+                            <span class="text-slate-700">"양이 많아요"</span>
+                            <span class="text-brandRed-700 font-montserrat">721명 선택</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-amber-500 h-full rounded-full" style="width: 39%;"></div>
+                        </div>
+                    </div>
+                    <!-- 키워드 4 -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold">
+                            <span class="text-slate-700">"인테리어가 멋져요"</span>
+                            <span class="text-brandRed-700 font-montserrat">548명 선택</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-slate-700 h-full rounded-full" style="width: 30%;"></div>
+                        </div>
+                    </div>
+                    <!-- 키워드 5 -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold">
+                            <span class="text-slate-700">"친절해요"</span>
+                            <span class="text-brandRed-700 font-montserrat">531명 선택</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-indigo-600 h-full rounded-full" style="width: 29%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 실제 영수증 리뷰 + 사장님 친절 답글 카드 그리드 -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 리뷰 1 -->
+                <div class="bg-stone-50 border border-stone-200/60 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-full bg-brandRed-100 flex items-center justify-center text-brandRed-700 text-lg font-bold">감</div>
+                            <div>
+                                <h4 class="font-extrabold text-brandDark">귀여운감자</h4>
+                                <span class="text-[11px] text-slate-400 font-bold block">네이버 방문자리뷰 &bull; 8번째 방문인증</span>
+                            </div>
+                        </div>
+                        <span class="bg-brandRed-50 text-brandRed-700 text-xs font-bold px-3 py-1.5 rounded-full">★ 5.0 최고점</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed font-medium">
+                        "오랜만에 최애 중국집 도야짬뽕 방문했습니다 짬뽕 국물도 진하고 불향 가득합니다 짜장면은 면발도 탱글탱글하고 푸짐합니다 매장도 깔끔하고 식사하기도 편하고 밥까지 무한이라 가성비와 만족도 모두 최고입니다 나중에 또 올게요!"
+                    </p>
+                    <div class="bg-white rounded-2xl p-4 border border-orange-100 space-y-1.5 relative">
+                        <div class="absolute -top-3 left-6 bg-brandGreen-700 text-white text-[10px] font-bold px-2 py-1 rounded-md">도야짬뽕 내곡점 점주</div>
+                        <h5 class="text-xs font-black text-brandDark pt-1">정성스런 마음의 약속</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            여러 번 찾아주시는 감사함에 뿌듯하고 행복합니다 😊 맛있는 한 그릇으로 늘 실망 드리지 않게 최선을 다하는 도야가 되겠습니다! 다음 방문도 최고로 모실게요 🙏
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 리뷰 2 -->
+                <div class="bg-stone-50 border border-stone-200/60 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-full bg-brandGreen-100 flex items-center justify-center text-brandGreen-700 text-lg font-bold">S</div>
+                            <div>
+                                <h4 class="font-extrabold text-brandDark">shh****</h4>
+                                <span class="text-[11px] text-slate-400 font-bold block">네이버 방문자리뷰 &bull; 단골 인증</span>
+                            </div>
+                        </div>
+                        <span class="bg-brandRed-50 text-brandRed-700 text-xs font-bold px-3 py-1.5 rounded-full">★ 5.0 최고점</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed font-medium">
+                        "너무 맛있었어요! 점심에 일찍갔을 땐 사람이 거의 없었는데 시간이 지날수록 점점 많아져서 빨리가는걸 추천해요. 사장님 직원분들 다 친절하시고 매장 입구에 서비스 음료까지 너무 좋았습니다!"
+                    </p>
+                    <div class="bg-white rounded-2xl p-4 border border-orange-100 space-y-1.5 relative">
+                        <div class="absolute -top-3 left-6 bg-brandGreen-700 text-white text-[10px] font-bold px-2 py-1 rounded-md">도야짬뽕 내곡점 점주</div>
+                        <h5 class="text-xs font-black text-brandDark pt-1">행복 가득한 점심 추천 팁</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            도야짬뽕 내곡점에서 즐거운 식사 시간을 보내주셔서 진심으로 감사드립니다 😊 shh****님께서 저희 음식을 맛있게 드셨다니 정말 행복하고 뿌듯한 마음입니다! 점심시간대 방문 팁까지 남겨주셔서 감사해요.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 특별 혜택 및 지원금 사용 정보 배너 -->
+    <section class="py-12 bg-gradient-to-r from-brandRed-800 to-brandRed-950 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+            <div class="flex items-center space-x-4">
+                <div class="bg-white/10 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl border border-white/20">
+                    <i class="fa-solid fa-credit-card text-yellow-300"></i>
+                </div>
+                <div>
+                    <span class="bg-yellow-400 text-brandRed-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">이용 꿀팁</span>
+                    <h3 class="text-lg font-black mt-1">고유가 피해지원금 공식 사용 가맹점</h3>
+                    <p class="text-xs text-slate-300 mt-0.5">강릉 신용카드/체크카드 지원금 모두 원활하게 사용하실 수 있습니다.</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="bg-white/10 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl border border-white/20">
+                    <i class="fa-solid fa-gift text-brandRed-300"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black">네이버 포토리뷰 이벤트</h3>
+                    <p class="text-xs text-slate-300 mt-0.5">참여시 군만두 or 야채춘권 식탁으로 즉시 제공!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 오시는 길 및 영업정보 상세 -->
+    <section id="info" class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- 왼쪽: 상세 영업 정보 및 연락처 등 -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-brandGreen-700 font-extrabold text-sm tracking-wider uppercase block">Location & Contact</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-brandDark tracking-tight">
+                        도야짬뽕 내곡점 찾아오시는 길
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <!-- 주소 안내 -->
+                        <div class="bg-white p-5 rounded-2xl border border-stone-200 flex items-start space-x-4 shadow-sm">
+                            <div class="bg-brandRed-50 text-brandRed-600 w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="block text-xs font-bold text-slate-400">도로명 주소</span>
+                                <span class="block text-sm font-black text-brandDark mt-0.5">강원 강릉시 범일로 626 103호 (내곡동)</span>
+                                <span class="block text-xs text-slate-500 mt-1">내곡동 보건소 방향 메가커피 바로 옆 건물입니다.</span>
+                                <button onclick="copyAddress()" class="mt-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg flex items-center space-x-1.5 transition-colors">
+                                    <i class="fa-solid fa-copy"></i>
+                                    <span>주소 텍스트 복사</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 영업 시간 -->
+                        <div class="bg-white p-5 rounded-2xl border border-stone-200 flex items-start space-x-4 shadow-sm">
+                            <div class="bg-brandGreen-50 text-brandGreen-700 w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400">정기 영업 시간</span>
+                                <span class="block text-sm font-black text-brandDark mt-0.5">매일 10:30 ~ 20:40</span>
+                                <span class="block text-xs text-brandRed-600 font-bold mt-1">라스트오더: 20:00 | 브레이크타임: 14:50 ~ 16:30</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">* 매주 목요일은 정기 휴무일입니다.</span>
+                            </div>
+                        </div>
+
+                        <!-- 연락처 및 편의 사항 -->
+                        <div class="bg-white p-5 rounded-2xl border border-stone-200 flex items-start space-x-4 shadow-sm">
+                            <div class="bg-amber-50 text-amber-700 w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400">전화번호 및 예약 안내</span>
+                                <span class="block text-sm font-black text-brandDark mt-0.5">0507-1400-3349</span>
+                                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2 py-1 rounded-md">단체 이용 가능</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2 py-1 rounded-md">포장 & 배달</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2 py-1 rounded-md">유아의자 비치</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2 py-1 rounded-md">매장 앞 무료 주차</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 지도를 연출한 현대적 이미지 일러스트 및 네비게이션 원클릭 연결 버튼 -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white p-4 rounded-3xl border border-stone-200 shadow-lg relative overflow-hidden">
+                        <!-- 가상의 세련된 지도 목업 레이아웃 -->
+                        <div class="w-full aspect-[4/3] bg-emerald-50 rounded-2xl relative overflow-hidden flex items-center justify-center border border-emerald-100">
+                            <!-- 지도 등고선 장식선 느낌 SVG -->
+                            <svg class="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 400 300" fill="none">
+                                <path d="M-50 150 Q 100 20, 200 150 T 450 150" stroke="#047857" stroke-width="2" />
+                                <path d="M-50 180 Q 100 50, 200 180 T 450 180" stroke="#047857" stroke-width="1" />
+                                <rect x="180" y="80" width="80" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                                <line x1="220" y1="0" x2="220" y2="300" stroke="#cbd5e1" stroke-width="4"/>
+                                <line x1="0" y1="140" x2="400" y2="140" stroke="#cbd5e1" stroke-width="4"/>
+                            </svg>
+
+                            <!-- 보건소 빌딩 핀 -->
+                            <div class="absolute top-[80px] left-[100px] text-center">
+                                <div class="bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-200 shadow-md text-[10px] font-bold text-slate-600">내곡동 보건소</div>
+                                <i class="fa-solid fa-hospital text-slate-400 text-xl mt-1"></i>
+                            </div>
+
+                            <!-- 메가커피 핀 -->
+                            <div class="absolute top-[160px] left-[140px] text-center">
+                                <div class="bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-200 shadow-md text-[10px] font-bold text-slate-600">메가커피</div>
+                                <i class="fa-solid fa-mug-saucer text-yellow-600 text-xl mt-1"></i>
+                            </div>
+
+                            <!-- 도야짬뽕 핵심 핀 -->
+                            <div class="absolute top-[120px] left-[230px] text-center transform -translate-x-1/2 -translate-y-1/2 animate-bounce">
+                                <div class="bg-brandRed-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs shadow-xl relative whitespace-nowrap z-10 border border-brandRed-600">
+                                    도야짬뽕 내곡점 <i class="fa-solid fa-fire text-yellow-400 ml-1"></i>
+                                </div>
+                                <div class="w-4 h-4 bg-brandRed-700 rounded-full mx-auto border-4 border-white shadow-md relative -top-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- 원클릭 외부 내비 실행 단추 -->
+                        <div class="mt-4 grid grid-cols-2 gap-3">
+                            <a href="https://m.place.naver.com/restaurant/1057396656/location" target="_blank" class="bg-brandGreen-700 hover:bg-brandGreen-800 text-white text-xs font-bold py-3 px-4 rounded-xl text-center shadow-md transition-colors">
+                                <i class="fa-solid fa-location-arrow mr-1.5"></i> 네이버 지도로 상세 길찾기
+                            </a>
+                            <a href="https://m.place.naver.com/restaurant/1057396656/home" target="_blank" class="bg-brandRed-700 hover:bg-brandRed-800 text-white text-xs font-bold py-3 px-4 rounded-xl text-center shadow-md transition-colors">
+                                <i class="fa-solid fa-store mr-1.5"></i> 네이버 플레이스 방문
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 주소 복사 알림용 커스텀 토스트 (alert 대신 활용) -->
+    <div id="toast-message" class="fixed bottom-8 right-8 z-50 transform translate-y-20 opacity-0 bg-brandDark text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all duration-300 border border-slate-800 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-brandGreen-600 text-lg"></i>
+        <span class="text-sm font-bold" id="toast-text">성공적으로 복사되었습니다.</span>
+    </div>
+
+    <!-- 푸터 영역 -->
+    <footer class="bg-brandDark text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between border-b border-slate-800 pb-8 gap-6">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-brandRed-700 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xl">도</span>
+                    <div>
+                        <span class="text-white text-lg font-bold block">도야짬뽕 내곡점</span>
+                        <span class="text-[11px] block text-slate-500">강릉 내곡동 최고의 불맛을 연구하는 명가</span>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="tel:0507-1400-3349" class="w-10 h-10 bg-white/5 hover:bg-white/10 text-white rounded-full flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                    <a href="https://m.place.naver.com/restaurant/1057396656/home" target="_blank" class="w-10 h-10 bg-white/5 hover:bg-white/10 text-white rounded-full flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between pt-8 text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 도야짬뽕 내곡점. All Rights Reserved. 본 페이지는 방문자들의 공개된 정보를 바탕으로 제작된 고품격 안내용 페이지입니다.</p>
+                <div class="flex space-x-4">
+                    <span>전화번호: 0507-1400-3349</span>
+                    <span>주소: 강릉시 범일로 626 103호</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 인터랙티브 스크립트 기능 구현 -->
+    <script>
+        // 모바일 헤더 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 주소 복사 기능 (클립보드 API 비활성화 상황 보완)
+        function copyAddress() {
+            const tempInput = document.createElement('input');
+            tempInput.value = "강원 강릉시 범일로 626 103호";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("매장 주소가 성공적으로 복사되었습니다! 📋");
+        }
+
+        // 알림창 대용 토스트 노티파이
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 메뉴 필터링 기능
+        function filterMenu(category) {
+            // 필터 탭 활성화 클래스 조절
+            const tabs = document.querySelectorAll('.menu-tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brandRed-700', 'text-white', 'active');
+                tab.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+            });
+
+            // 클릭한 버튼 활성화
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+            activeBtn.classList.add('bg-brandRed-700', 'text-white', 'active');
+
+            // 메뉴 목록 보이기 숨기기
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        /* 가상 주문기 상태 및 핸들러 */
+        let cart = [];
+        let extraOption = 'none'; // 'none' | 'double'
+        let sauceOption = 'none'; // 'none' | 'bumuck' | '찍먹'
+
+        // 계산기에 메뉴 추가
+        function addToOrder(name, price) {
+            // 이미 카트에 존재하면 수량 늘림
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCalculatorUI();
+            showToast(`🛒 "${name}"가 주문 계산기에 담겼습니다.`);
+        }
+
+        // 카트 수량 증가/감소
+        function changeQty(name, amount) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += amount;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            updateCalculatorUI();
+        }
+
+        // 비우기
+        function clearOrder() {
+            cart = [];
+            extraOption = 'none';
+            sauceOption = 'none';
+            
+            // 옵션 버튼 스타일 초기화
+            resetOptionButtons();
+            updateCalculatorUI();
+            showToast("🗑️ 주문 내역을 모두 비웠습니다.");
+        }
+
+        function resetOptionButtons() {
+            document.querySelectorAll('.extra-opt-btn').forEach(b => {
+                b.classList.remove('bg-brandRed-700', 'text-white', 'active');
+                b.classList.add('bg-white/5', 'text-slate-300', 'border-white/10');
+            });
+            document.getElementById('extra-btn-none').classList.add('bg-brandRed-700', 'text-white', 'active');
+
+            document.querySelectorAll('.sauce-opt-btn').forEach(b => {
+                b.classList.remove('bg-brandGreen-800', 'text-white', 'active');
+                b.classList.add('bg-white/5', 'text-slate-300', 'border-white/10');
+            });
+            document.getElementById('sauce-btn-none').classList.add('bg-brandGreen-800', 'text-white', 'active');
+        }
+
+        // 간편 조합 프리셋 불러오기
+        function loadPreset(type) {
+            cart = [];
+            resetOptionButtons();
+
+            if (type === 'jjamTangsuyuk') {
+                cart.push({ name: '도야짬뽕', price: 10500, quantity: 2 });
+                cart.push({ name: '찹쌀탕수육(미니/추정)', price: 13000, quantity: 1 }); // 미니 대략 단가
+                sauceOption = '찍먹';
+                // 버튼 상태 갱신
+                document.querySelectorAll('.sauce-opt-btn').forEach(b => b.classList.remove('bg-brandGreen-800', 'text-white'));
+                document.getElementById('sauce-btn-찍먹').classList.add('bg-brandGreen-800', 'text-white');
+            } else if (type === 'familySet') {
+                cart.push({ name: '해물쟁반짜장', price: 23000, quantity: 1 });
+                cart.push({ name: '찹쌀탕수육(중)', price: 27000, quantity: 1 });
+                sauceOption = 'bumuck';
+                document.querySelectorAll('.sauce-opt-btn').forEach(b => b.classList.remove('bg-brandGreen-800', 'text-white'));
+                document.getElementById('sauce-btn-bumuck').classList.add('bg-brandGreen-800', 'text-white');
+            }
+            updateCalculatorUI();
+            showToast("💡 추천 가성비 세트를 구성했습니다.");
+        }
+
+        // 면 곱배기 추가 설정
+        function setExtra(type) {
+            extraOption = type;
+            document.querySelectorAll('.extra-opt-btn').forEach(b => {
+                b.classList.remove('bg-brandRed-700', 'text-white');
+                b.classList.add('bg-white/5', 'text-slate-300', 'border-white/10');
+            });
+            event.currentTarget.classList.add('bg-brandRed-700', 'text-white');
+            updateCalculatorUI();
+        }
+
+        // 소스 탕수육 부먹/찍먹 설정
+        function setSauce(type) {
+            sauceOption = type;
+            document.querySelectorAll('.sauce-opt-btn').forEach(b => {
+                b.classList.remove('bg-brandGreen-800', 'text-white');
+                b.classList.add('bg-white/5', 'text-slate-300', 'border-white/10');
+            });
+            event.currentTarget.classList.add('bg-brandGreen-800', 'text-white');
+            updateCalculatorUI();
+        }
+
+        // 계산기 목록과 정산금 리렌더링
+        function updateCalculatorUI() {
+            const listContainer = document.getElementById('order-items-list');
+            const emptyState = document.getElementById('empty-state-text');
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = '';
+                listContainer.appendChild(emptyState);
+                emptyState.style.display = 'block';
+                
+                document.getElementById('base-price-display').innerText = '0원';
+                document.getElementById('option-price-display').innerText = '0원';
+                document.getElementById('total-price-display').innerText = '0원';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            listContainer.innerHTML = '';
+
+            let basePrice = 0;
+
+            cart.forEach(item => {
+                basePrice += (item.price * item.quantity);
+
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between bg-white/10 p-3 rounded-xl border border-white/5";
+                div.innerHTML = `
+                    <div>
+                        <span class="font-bold text-sm block text-white">${item.name}</span>
+                        <span class="text-xs text-slate-400">${item.price.toLocaleString()}원</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex items-center space-x-2 bg-black/40 rounded-lg px-2 py-1">
+                            <button onclick="changeQty('${item.name}', -1)" class="text-slate-400 hover:text-white text-xs px-1.5 font-black">-</button>
+                            <span class="text-xs font-bold text-white">${item.quantity}</span>
+                            <button onclick="changeQty('${item.name}', 1)" class="text-slate-400 hover:text-white text-xs px-1.5 font-black">+</button>
+                        </div>
+                        <span class="text-xs font-black text-brandRed-300 w-16 text-right">${(item.price * item.quantity).toLocaleString()}원</span>
+                    </div>
+                `;
+                listContainer.appendChild(div);
+            });
+
+            // 옵션 정산
+            let optionPrice = 0;
+            if (extraOption === 'double') {
+                // 카트 안의 짜장/짬뽕 갯수만큼 2,000원 추가
+                const noodleCount = cart.filter(item => item.name.includes('짬뽕') || item.name.includes('짜장')).reduce((acc, cur) => acc + cur.quantity, 0);
+                optionPrice = noodleCount * 2000;
+            }
+
+            const totalPrice = basePrice + optionPrice;
+
+            document.getElementById('base-price-display').innerText = `${basePrice.toLocaleString()}원`;
+            document.getElementById('option-price-display').innerText = `${optionPrice.toLocaleString()}원`;
+            document.getElementById('total-price-display').innerText = `${totalPrice.toLocaleString()}원`;
+        }
+    </script>
+</body>
+</html>
